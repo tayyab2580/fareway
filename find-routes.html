@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fare Way - Find Routes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Fare Way</a>
+    <nav class="menu">
+      <a href="find-routes.html">Find Routes</a>
+      <a href="transport-guide.html">Transport Guide</a>
+      <a href="budget.html">Fare Calculator</a>
+      <a href="explore.html">Explore</a>
+      <a href="sports.html">Sports</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a href="index.html" class="btn">Home page</a>
+  </header>
+
+  <div class="page-title">
+    <h1 class="framed">Find Routes</h1>
+    <p>Explore example routes between popular locations in Islamabad.</p>
+  </div>
+
+  <section class="section">
+    <div class="split">
+      <div class="split-img">
+          <img src="images/find-routes.jpg" alt="Route map" style="border:2px solid #232E64; border-radius:12px;">
+      </div>
+      <div class="box">
+        <h3>Select Your Journey</h3>
+        <label>Starting Location</label>
+        <select id="start">
+          <option>Faisal Mosque</option>
+          <option>F-9 Park</option>
+          <option>Blue Area</option>
+          <option>Saddar Rawalpindi</option>
+        </select>
+        <label>Destination</label>
+        <select id="end">
+          <option>Pakistan Monument</option>
+          <option>Daman-e-Koh</option>
+          <option>Rawal Lake</option>
+          <option>Blue Area</option>
+        </select>
+
+        <button class="btn" onclick="findRoute()">Find Route</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0;">
+    <h2>Suggested Route Information</h2>
+    <ul>
+      <li>Starting point and destination: choose them above</li>
+      <li>Metro Bus is best for long city journeys</li>
+      <li>Rickshaws are good for short distances</li>
+      <li>Estimated travel information: see the options below</li>
+    </ul>
+
+     <p style="margin-top:20px; display:flex; flex-wrap:wrap; gap:12px;">
+      <a href="budget.html" class="btn" style="background:#232E64; color:#FBF4E9;">Fare Calculator</a>
+      <a href="transport-guide.html" class="btn" style="background:#232E64; color:#FBF4E9;">Transport Guide</a>
+    </p>
+  </section>
+
+  <footer class="footer">
+    <p>Islamabad Smart Travel &amp; Local Discovery | © 2026 Fare Way</p>
+  </footer>
+
+  <script>
+    function findRoute() {
+      var start = document.getElementById("start").value;
+      var end = document.getElementById("end").value;
+      window.open("https://www.google.com/maps/dir/" + start + " Islamabad/" + end + " Islamabad");
+    }
+  </script>
+
+</body>
+</html>

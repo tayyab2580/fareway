@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fare Way - Budget & Fare Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <a href="index.html" class="logo">Fare Way</a>
+    <nav class="menu">
+      <a href="find-routes.html">Find Routes</a>
+      <a href="transport-guide.html">Transport Guide</a>
+      <a href="budget.html">Fare Calculator</a>
+      <a href="explore.html">Explore</a>
+      <a href="sports.html">Sports</a>
+      <a href="help.html">Help</a>
+    </nav>
+    <a href="index.html" class="btn">Home page</a>
+  </header>
+
+  <div class="page-title">
+    <h1 class="framed">Budget &amp; Fare Calculator</h1>
+    <p>Estimate your travel cost and plan your budget.</p>
+  </div>
+
+  <section class="section">
+    <div class="split">
+      <div class="box">
+        <h3>Enter Journey Details</h3>
+
+        <label>Starting Location</label>
+        <select id="from">
+          <option value="0">Blue Area</option>
+          <option value="3">Faisal Mosque</option>
+          <option value="2">F-9 Park</option>
+          <option value="6">Daman-e-Koh</option>
+          <option value="8">Rawal Lake</option>
+          <option value="12">Saddar Rawalpindi</option>
+        </select>
+
+        <label>Destination</label>
+        <select id="to">
+          <option value="3">Faisal Mosque</option>
+          <option value="0">Blue Area</option>
+          <option value="2">F-9 Park</option>
+          <option value="6">Daman-e-Koh</option>
+          <option value="8">Rawal Lake</option>
+          <option value="12">Saddar Rawalpindi</option>
+        </select>
+
+        <label>Select Transportation</label>
+        <select id="transport">
+          <option value="metro">Metro Bus</option>
+          <option value="bus">Local Bus</option>
+          <option value="van">Van</option>
+          <option value="rickshaw">Rickshaw</option>
+        </select>
+
+        <label>Your Budget (Rs.)</label>
+        <input type="number" id="budget" placeholder="Example: 200">
+
+        <button class="btn" onclick="calculate()">Calculate Estimated Fare</button>
+
+        <h3 style="margin-top:20px;">Travel Cost Summary</h3>
+        <div class="result" id="result">Estimated Fare: Rs. ___ | Your Budget: Rs. ___</div>
+        <p style="margin-top:10px; font-size:13px;">Fares are estimates only. Confirm before travelling.</p>
+      </div>
+
+      <div class="split-img">
+        <img src="images/fare-calculator.jpg" alt="Calculator and travel budget">
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Islamabad Smart Travel &amp; Local Discovery | © 2026 Fare Way</p>
+  </footer>
+
+  <script>
+    function calculate() {
+      var from = Number(document.getElementById("from").value);
+      var to = Number(document.getElementById("to").value);
+      var transport = document.getElementById("transport").value;
+      var budget = Number(document.getElementById("budget").value);
+
+      var km = Math.abs(from - to);
+      if (km < 2) { km = 2; }
+      var fare = 0;
+      if (transport == "metro")    { fare = 30; }
+      if (transport == "bus")      { fare = 20 + km * 3; }
+      if (transport == "van")      { fare = 30 + km * 5; }
+      if (transport == "rickshaw") { fare = 100 + km * 40; }
+
+      var text = "Estimated Fare: Rs. " + fare + " | Your Budget: Rs. " + budget;
+
+      if (budget >= fare) {
+        text = text + " | You are within your budget.";
+      } else {
+        text = text + " | Over budget. Try a cheaper option.";
+      }
+
+      document.getElementById("result").innerHTML = text;
+    }
+  </script>
+
+</body>
+</html>
